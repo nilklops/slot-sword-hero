@@ -1,5 +1,6 @@
-// 成長盤のマス用アイコン14個をドット化して spike/perks.png に書き出す（misc_assets.js と同じ切り分け・同じ変換）
-const L = require('./sprite_lib.js'), P = L.P, REF = '/home/peko/Nilklops/slot-battle/art/ref/', OUT = '/home/peko/Nilklops/slot-battle/spike/';
+// 成長盤のマス用アイコン14個をドット化して game/perks.png に書き出す（misc_assets.js と同じ切り分け・同じ変換）
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const L = require('./sprite_lib.js'), P = L.P, REF = ART + '/ref/', OUT = ART + '/../game/';
 // 1) アイコン12個 → 44x44 のマスを横一列
 // 隣とくっついたアイコンがあるので、列ではなく「つながった塊」で切り分ける
 function blobs(file, minArea) {
@@ -39,5 +40,5 @@ figs.forEach((f, i) => { const s = 40 / Math.max(f.buf.w, f.buf.h), pl = L.palet
   const b = L.pixelate(f.buf, Math.max(8, Math.round(f.buf.h * s)), pl), cell = new P.Buf(C, C), ox = Math.round((C - b.w) / 2), oy = Math.round((C - b.h) / 2);
   for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) { const c = b.px[y * b.w + x]; if (c >>> 24) cell.pset(ox + x, oy + y, c); }
   const o = L.outline(cell, pl); for (let y = 0; y < C; y++) for (let x = 0; x < C; x++) strip.px[y * strip.w + i * C + x] = o.px[y * C + x]; });
-P.save(strip, OUT + 'perks.png'); P.save(strip.scaled(4), '/home/peko/Nilklops/slot-battle/art/preview/perks.png');
+P.save(strip, OUT + 'perks.png'); P.save(strip.scaled(4), ART + '/preview/perks.png');
 console.log(KEYS.join(','));

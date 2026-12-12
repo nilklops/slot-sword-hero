@@ -1,8 +1,8 @@
 # 魔王の一族: e_demon.png の赤い肌と服の色相を回して5人分の色違いを作る。金の冠や飾りはそのまま
 import colorsys, sys
 from PIL import Image
-spike = sys.argv[1]
-src = Image.open(spike + '/e_demon.png').convert('RGBA')
+game = sys.argv[1]
+src = Image.open(game + '/e_demon.png').convert('RGBA')
 # (名前, 色相の回転, 彩度の倍率, 明るさの倍率)
 CLAN = [('demon1', 0.60, 1.0, 1.0),   # 弟: 青
         ('demon2', 0.78, 1.0, 1.05),  # 姉: 紫
@@ -22,5 +22,5 @@ for name, rot, sm, vm in CLAN:
             h = (h + rot) % 1.0; s = min(1, s * sm); v = min(1, v * vm)
             rr, gg, bb = colorsys.hsv_to_rgb(h, s, v)
             q[x, y] = (int(rr*255), int(gg*255), int(bb*255), a)
-    out.save(spike + '/e_%s.png' % name, optimize=True)
+    out.save(game + '/e_%s.png' % name, optimize=True)
 print('ok')

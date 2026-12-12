@@ -1,5 +1,7 @@
 // 共通: ポーズ絵のシートを切り分け、色表を作り、ドット化する（線はくっきり・面はディザリング）
-const P = require(process.env.CODIXEL || '/tmp/claude-1000/s/009036438632/scratchpad/codixel-dl/core/pixel.js');
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const _fs = require('fs'); ['preview', 'out'].forEach((d) => _fs.mkdirSync(ART + '/' + d, { recursive: true }));   // 出力先がなければ作る
+const P = require(process.env.CODIXEL || './vendor/codixel/pixel.js');   // codixel（MIT, github.com/mankidev/codixel）を同梱
 const lum = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
 function split(file, minW = 60, gap = 22) {
   const sh = P.removeBg(P.load(file), { tol: 40, erode: 1 });
@@ -27,7 +29,7 @@ function feetX(b, rows = 5) { let L = b.w, R = 0; for (let y = b.h - rows; y < b
 function outline(buf, pl) { const s = P.selout(buf, pl.sorted[1], pl.sorted[0]), out = new P.Buf(buf.w, buf.h); for (let y = 0; y < buf.h; y++) for (let x = 0; x < buf.w; x++) out.px[y * buf.w + x] = s.px[(y + 1) * s.w + x + 1]; return out; }
 // コマ一覧の確認画像・GIF・ゲーム用の横一列画像と内訳を書き出す
 function exportAll(name, all, o) {
-  const { W, H, GROUND, CX } = o, dir = '/home/peko/Nilklops/slot-battle/art/';
+  const { W, H, GROUND, CX } = o, dir = ART + '/';
   const onG = (fr) => { const b = new P.Buf(W, H); b.rect(0, 0, W, H, [28, 25, 38]); b.rect(0, GROUND + 1, W, H, [42, 38, 54]); for (let i = 0; i < fr.px.length; i++) if (fr.px[i] >>> 24) b.px[i] = fr.px[i]; return b; };
   const rows = []; for (const k in all) all[k].forEach((f, i) => rows.push({ buf: onG(f).scaled(2), label: k + ' ' + (i + 1) }));
   P.save(P.sheet(rows, { cols: o.cols || 5 }), dir + 'preview/' + name + '_all.png');

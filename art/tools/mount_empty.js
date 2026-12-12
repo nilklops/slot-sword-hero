@@ -1,6 +1,7 @@
 // 誰も乗っていないスロット台: Codex の編集結果を、mount.png の1コマ目と同じ位置・大きさのドット絵にする
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
 // 参考画像は 1コマ目の (62,39) から切り出して6倍にし、白い余白60を付けたもの
-const L = require('./sprite_lib.js'), P = L.P, REF = '/home/peko/Nilklops/slot-battle/art/ref/', OUT = '/home/peko/Nilklops/slot-battle/spike/';
+const L = require('./sprite_lib.js'), P = L.P, REF = ART + '/ref/', OUT = ART + '/../game/';
 const src = P.removeBg(P.load(REF + 'mount_empty.png'), { tol: 40, erode: 1 });
 for (let i = 0; i < src.px.length; i++) { const p = src.px[i]; if (!(p >>> 24)) continue; const [r, g, b] = P.unpack(p); if (r > 232 && g > 232 && b > 232) src.px[i] = 0; }   // 腕と胴の間に残った白を抜く
 const RW = 109 * 6 + 120, RH = 162 * 6 + 120;               // 渡した参考画像の大きさ

@@ -1,6 +1,7 @@
 // 主人公: 陰影つきの元絵 → 背景除去 → ドット化（ディザリングあり・輪郭つき）。確認用の1枚を書き出す
-const P = require(process.env.CODIXEL || '/tmp/claude-1000/s/009036438632/scratchpad/codixel-dl/core/pixel.js');
-const ref = P.load('/home/peko/Nilklops/slot-battle/art/ref/hero_ref2.png');
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const P = require(process.env.CODIXEL || './vendor/codixel/pixel.js');
+const ref = P.load(ART + '/ref/hero_ref2.png');
 const cut = P.trim(P.removeBg(ref, { tol: 40, erode: 1 }), 2);
 function lum(c) { return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; }
 // 縮小 → 色数を絞ってディザリング → ごみ取り → 縁の掃除 → 外周の輪郭

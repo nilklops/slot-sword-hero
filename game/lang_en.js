@@ -207,7 +207,6 @@ var LANG_EN = {
  "オート 切：回すのも攻撃も自分で押す": "Auto Off: you spin and attack yourself",
  "オート 攻撃：止まったら自動で攻撃する。触ると待つ": "Auto Attack: attacks once the reels stop. Touch to hold.",
  "オート 全部：回すところから自動。選ぶ画面と、倒れそうなときは止まる": "Auto Full: spins too. Stops for choices and when you're about to die.",
- "スロット剣の勇者 試作": "Slot Sword Hero (Prototype)",
  "金 0": "Gold 0",
  "スロット剣の勇者": "Slot Sword Hero",
  "街の博打小屋に入りびたるぐうたら息子。実は勇者の末裔だった。": "A lazy son who all but lives in the town gambling den. Secretly, he's the heir of a hero.",

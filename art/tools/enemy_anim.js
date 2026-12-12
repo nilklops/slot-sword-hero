@@ -1,5 +1,6 @@
 // 敵: 待機・攻撃・被弾の3ポーズ → ドット化 → 5コマ（待機2・タメ・攻撃・被弾）
-const L = require('./sprite_lib.js'), P = L.P, REF = '/home/peko/Nilklops/slot-battle/art/ref/';
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const L = require('./sprite_lib.js'), P = L.P, REF = ART + '/ref/';
 // id, 元絵, 待機の高さ（ドット）, 浮いている高さ
 const LIST = [['slime', 'slime', 84, 0], ['bat', 'bat', 86, 46], ['skull', 'shaman', 136, 0], ['goblin', 'goblin', 112, 0], ['ghost', 'wraith', 140, 10], ['knight', 'knight', 186, 0], ['lich', 'lich', 176, 0], ['demon', 'demon', 196, 0],
   /* 魔王の一族（掟ごとの最後の主） */ ['demon1', 'demon_brother', 172, 0], ['demon2', 'demon_sister', 140, 0], ['demon3', 'demon_uncle', 160, 0], ['demon4', 'demon_wife', 200, 0], ['demon5', 'demon_grandpa', 176, 0]];

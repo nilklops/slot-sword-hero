@@ -1,5 +1,6 @@
-// 絵柄・道具のアイコンと背景2層をドット化して spike/ に書き出す
-const L = require('./sprite_lib.js'), P = L.P, REF = '/home/peko/Nilklops/slot-battle/art/ref/', OUT = '/home/peko/Nilklops/slot-battle/spike/';
+// 絵柄・道具のアイコンと背景2層をドット化して game/ に書き出す
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const L = require('./sprite_lib.js'), P = L.P, REF = ART + '/ref/', OUT = ART + '/../game/';
 // 1) アイコン12個 → 44x44 のマスを横一列
 const KEYS = new Array(34).fill(0);
 // 隣とくっついたアイコンがあるので、列ではなく「つながった塊」で切り分ける
@@ -41,7 +42,7 @@ if (figs.length === KEYS.length) {
     const b = L.pixelate(f.buf, Math.max(8, Math.round(f.buf.h * s)), pl), cell = new P.Buf(C, C), ox = Math.round((C - b.w) / 2), oy = Math.round((C - b.h) / 2);
     for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) { const c = b.px[y * b.w + x]; if (c >>> 24) cell.pset(ox + x, oy + y, c); }
     const o = L.outline(cell, pl); for (let y = 0; y < C; y++) for (let x = 0; x < C; x++) strip.px[y * strip.w + i * C + x] = o.px[y * C + x]; });
-  P.save(strip, OUT + 'icons.png'); P.save(strip.scaled(4), '/home/peko/Nilklops/slot-battle/art/preview/icons.png');
+  P.save(strip, OUT + 'icons.png'); P.save(strip.scaled(4), ART + '/preview/icons.png');
 }
 // 2) 背景: 地ごとに遠景と近景。遠景は高さ240ドットに縮めて色数を絞る。近景は白を抜き、地の色へ沈めてキャラクターを立たせる
 for (const [suf, T] of [['', [27, 23, 37]], ['_forest', [12, 28, 22]], ['_castle', [38, 14, 18]]]) {

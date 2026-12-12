@@ -9,8 +9,8 @@ TIERS = {
 }
 SKIN = {(249,196,138),(225,161,108)}
 DARK4 = {(96,39,31):(60,30,90),(68,27,27):(44,22,70)}   # 王: 胴の暗い色を紫に（顔まわりは除く）
-spike = sys.argv[1]
-im = Image.open(spike + '/mount.png').convert('RGBA'); W, H = im.size; px = im.load(); N = W // 320
+game = sys.argv[1]
+im = Image.open(game + '/mount.png').convert('RGBA'); W, H = im.size; px = im.load(); N = W // 320
 # コマごとに顔（肌色で上のほう）の位置を出し、その周りは塗らない
 heads = []
 for i in range(N):
@@ -35,5 +35,5 @@ for t, ramp in TIERS.items():
         i = x // 320
         if nearHead(i, x, y) or (y < heads[i][1] + 40 if heads[i] and c in DARK4 else False): continue
         q[x, y] = (m.get(c) or DARK4[c]) + (p[3],)
-  out.save(spike + '/mount_t%d.png' % t, optimize=True)
+  out.save(game + '/mount_t%d.png' % t, optimize=True)
   print('tier', t, 'ok')

@@ -1,5 +1,6 @@
 // 生きたスロット台と乗っている主人公: ポーズ絵 → ドット化 → コマを並べる
-const L = require('./sprite_lib.js'), P = L.P, REF = '/home/peko/Nilklops/slot-battle/art/ref/';
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const L = require('./sprite_lib.js'), P = L.P, REF = ART + '/ref/';
 const walk = L.split(REF + 'mount_walk_sheet.png'), act = L.split(REF + 'mount_action_sheet.png', 60, 1), skl = L.split(REF + 'mount_skill_sheet.png'), msc = L.split(REF + 'mount_misc_sheet.png');
 console.log('skill', skl.map((f) => f.buf.w + 'x' + f.buf.h).join(' '), '| misc', msc.map((f) => f.buf.w + 'x' + f.buf.h).join(' '));
 console.log('figs', walk.length, act.length, walk.map((f) => f.buf.w + 'x' + f.buf.h).join(' '), '|', act.map((f) => f.buf.w + 'x' + f.buf.h).join(' '));
@@ -38,5 +39,5 @@ const all = {}; for (const k in ANIM) all[k] = ANIM[k].map(([p, o]) => frame(p, 
 const meta = L.exportAll('mount', all, { W, H, GROUND, CX, cols: 5, ms: Object.fromEntries(Object.keys(ANIM).map((k) => [k, ANIM[k].map((f) => f[2])])), seq: ['idle', 'walk', 'walk', 'lever', 'idle', 'attack', 'idle', 'axe', 'idle', 'fire', 'idle', 'shield', 'idle', 'potion', 'idle', 'coin', 'idle', 'joy', 'idle', 'curse', 'idle', 'hurt', 'idle'] });
 let mx=0,mn=W; for(const k in all) all[k].forEach((f)=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(f.px[y*W+x]>>>24){if(x>mx)mx=x;if(x<mn)mn=x;}}); console.log('xrange',mn,mx,'scales',fA.toFixed(3),fS.toFixed(3),fM.toFixed(3));
 for (const k in ANIM) { meta.anims[k].ms = ANIM[k].map((f) => f[2]); if (k in HIT) meta.anims[k].hit = ANIM[k].slice(0, HIT[k]).reduce((a, f) => a + f[2], 0); }
-require('fs').writeFileSync('/home/peko/Nilklops/slot-battle/art/out/mount.json', JSON.stringify(meta));
+require('fs').writeFileSync(ART + '/out/mount.json', JSON.stringify(meta));
 console.log(JSON.stringify(meta), Object.keys(POSE).map((k) => k + ':' + POSE[k].b.w + 'x' + POSE[k].b.h + '@' + POSE[k].feet).join(' '));

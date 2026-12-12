@@ -1,9 +1,9 @@
 #!/bin/bash
-# 公開用フォルダを作る: spike/ のゲーム本体 + 共有用の画像・アイコン。頭の title と meta を公開向けに差し替える
+# 公開用フォルダを作る: game/ のゲーム本体 + 共有用の画像・アイコン。頭の title と meta を公開向けに差し替える
 set -e
 cd "$(dirname "$0")"
 rm -rf public && mkdir -p public
-cp ../spike/index.html ../spike/*.js ../spike/*.png public/
+cp ../game/index.html ../game/*.js ../game/*.png public/
 cp og.jpg apple-touch-icon.png favicon-32.png public/
 python3 - <<'PY'
 import re

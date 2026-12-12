@@ -1,6 +1,7 @@
 // 主人公: 陰影つきの元絵 → 背景除去 → ドット化（ディザリングあり・輪郭つき）。確認用の1枚を書き出す
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
 const P = require(process.argv[2]);
-const ref = P.load('/home/peko/Nilklops/slot-battle/art/ref/hero_ref2.png');
+const ref = P.load(ART + '/ref/hero_ref2.png');
 const cut = P.trim(P.removeBg(ref, { tol: 40, erode: 1 }), 2);
 function lum(c) { return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; }
 // 縮小 → 色数を絞ってディザリング → ごみ取り → 縁の掃除 → 外周の輪郭
@@ -45,7 +46,7 @@ P.save(P.sheet([
   { buf: b.out.scaled(4), label: '96' },
   { buf: c.out.scaled(3), label: '128' },
   { buf: c.out, label: '128 1x' },
-]), '/home/peko/Nilklops/slot-battle/art/preview/hero_sheet.png');
-P.save(c.out, '/home/peko/Nilklops/slot-battle/art/preview/hero_128.png');
-P.save(c.out.scaled(4), '/home/peko/Nilklops/slot-battle/art/preview/hero_128_x4.png');
+]), ART + '/preview/hero_sheet.png');
+P.save(c.out, ART + '/preview/hero_128.png');
+P.save(c.out.scaled(4), ART + '/preview/hero_128_x4.png');
 console.log('colors', a.n, b.n, c.n, 'size128', c.out.w, c.out.h);

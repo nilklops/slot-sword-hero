@@ -1,0 +1,17 @@
+{
+  "name": "slot-sword-hero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "スロット剣の勇者 / Slot Sword Hero — a slot-machine deckbuilding roguelite for the browser",
+  "license": "MIT",
+  "repository": "github:nilklops/slot-sword-hero",
+  "scripts": {
+    "start": "python3 -m http.server 8000 -d game",
+    "i18n:check": "node tools/i18n_check.js",
+    "build": "bash deploy/build.sh",
+    "deploy": "bash deploy/build.sh && cd deploy && wrangler deploy"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  }
+}

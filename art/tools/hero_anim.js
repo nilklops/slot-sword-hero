@@ -1,6 +1,7 @@
 // 主人公の全動作: Codexのポーズ絵（腕なしの体）をドット化し、腕とスロットを骨で重ねる
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
 const { P, mixed, mixedFrom, sorted } = require('./hero_base.js');
-const REF = '/home/peko/Nilklops/slot-battle/art/ref/', OUT = '/home/peko/Nilklops/slot-battle/art/preview/';
+const REF = ART + '/ref/', OUT = ART + '/preview/';
 const DEBUG = process.argv.includes('--debug');
 
 // 1) シートを空白の列で切り分ける。縦位置（地面からの高さ）は残す
@@ -84,8 +85,8 @@ require('fs').writeFileSync(OUT + 'hero_all.gif', Buffer.from(P.gif(seq, { delay
 // ゲーム用: 透明背景のコマを横一列に並べた画像と、その内訳
 const order = Object.keys(all), flat = [].concat(...order.map((k) => all[k])), strip = new P.Buf(W * flat.length, H);
 flat.forEach((f, i) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) strip.px[y * strip.w + i * W + x] = f.px[y * W + x]; });
-P.save(strip, '/home/peko/Nilklops/slot-battle/art/out/hero.png');
+P.save(strip, ART + '/out/hero.png');
 let at = 0; const meta = { w: W, h: H, ground: GROUND, cx: CX, anims: {} }; order.forEach((k) => { meta.anims[k] = { from: at, n: all[k].length }; at += all[k].length; });
-require('fs').writeFileSync('/home/peko/Nilklops/slot-battle/art/out/hero.json', JSON.stringify(meta));
+require('fs').writeFileSync(ART + '/out/hero.json', JSON.stringify(meta));
 console.log('scale', F0.toFixed(4), fJ.toFixed(4), fA.toFixed(4), 'figs', walk.length, jump.length, atk.length);
 for (const k in POSE) console.log(k, POSE[k].b.w + 'x' + POSE[k].b.h, 'lift', POSE[k].lift, 'star', JSON.stringify(POSE[k].star), 'feet', POSE[k].feet);

@@ -1,10 +1,11 @@
 // 主人公を2枚重ねで動かす: 奥=体（頭・胴・脚）、手前=腕とスロット。関節の位置は目盛り画像から読んだ
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
 const { P, cut, mixed, mixedFrom, loadCut, sorted } = require('./hero_base.js');
-const OUT = '/home/peko/Nilklops/slot-battle/art/preview/';
+const OUT = ART + '/preview/';
 const full = mixed(128).plain;
 
 // 奥側の体。脚の間に残った白い背景を先に消す
-const bodyCut = loadCut('/home/peko/Nilklops/slot-battle/art/ref/hero_body.png');
+const bodyCut = loadCut(ART + '/ref/hero_body.png');
 for (let y = Math.floor(bodyCut.h * 0.6); y < bodyCut.h; y++) for (let x = 0; x < bodyCut.w; x++) {
   const c = bodyCut.px[y * bodyCut.w + x]; if (!(c >>> 24)) continue;
   const [r, g, b] = P.unpack(c); if (r > 200 && g > 200 && b > 200) bodyCut.px[y * bodyCut.w + x] = 0;

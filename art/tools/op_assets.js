@@ -1,5 +1,6 @@
-// オープニングの素材: 登場物4つと背景3枚をドット化して spike/ に書き出す
-const L = require('./sprite_lib.js'), P = L.P, REF = '/home/peko/Nilklops/slot-battle/art/ref/', OUT = '/home/peko/Nilklops/slot-battle/spike/';
+// オープニングの素材: 登場物4つと背景3枚をドット化して game/ に書き出す
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
+const L = require('./sprite_lib.js'), P = L.P, REF = ART + '/ref/', OUT = ART + '/../game/';
 // 1) アイコン12個 → 44x44 のマスを横一列
 // 隣とくっついたアイコンがあるので、列ではなく「つながった塊」で切り分ける
 function blobs(file, minArea) {

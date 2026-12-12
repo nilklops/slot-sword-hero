@@ -1,7 +1,8 @@
 // 歩き: Codexが描いた4ポーズ（腕なしの全身）をドット化し、手前に腕とスロットを重ねる
+const ART = require('path').resolve(__dirname, '..');   // art/ フォルダ（どこに置いても動くように）
 const { P, mixed, mixedFrom, sorted } = require('./hero_base.js');
-const OUT = '/home/peko/Nilklops/slot-battle/art/preview/';
-const sheet = P.removeBg(P.load('/home/peko/Nilklops/slot-battle/art/ref/hero_walk_sheet.png'), { tol: 40, erode: 1 });
+const OUT = ART + '/preview/';
+const sheet = P.removeBg(P.load(ART + '/ref/hero_walk_sheet.png'), { tol: 40, erode: 1 });
 
 // 1) 横に並んだ4体を、空白の列で切り分ける
 const colHas = new Uint8Array(sheet.w);

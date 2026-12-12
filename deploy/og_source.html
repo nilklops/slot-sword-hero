@@ -2,7 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#15121d;font-family:'DotGothic16',monospace}
-.bg{position:absolute;inset:0;background:url(/home/peko/Nilklops/slot-battle/spike/op_hill.png) center 80%/cover no-repeat;image-rendering:pixelated;filter:brightness(.8)}
+.bg{position:absolute;inset:0;background:url(../game/op_hill.png) center 80%/cover no-repeat;image-rendering:pixelated;filter:brightness(.8)}
 .fade{position:absolute;inset:0;background:linear-gradient(90deg,#15121dee 0,#15121daa 45%,#15121d00 75%)}
 .logo{position:absolute;left:64px;top:70px;color:#ffd35a}
 .pre{font-size:30px;color:#ffe9c2;letter-spacing:.08em}
@@ -15,6 +15,6 @@ canvas{position:absolute;image-rendering:pixelated}
 <canvas id="m" width="320" height="210" style="right:10px;bottom:20px;width:640px;height:420px"></canvas>
 <canvas id="d" width="300" height="230" style="right:470px;bottom:24px;width:260px;height:199px;transform:scaleX(-1)"></canvas>
 <script>
-function draw(id,src,w,h){var c=document.getElementById(id).getContext('2d'),i=new Image();i.onload=function(){c.imageSmoothingEnabled=false;c.drawImage(i,0,0,w,h,0,0,w,h)};i.src='/home/peko/Nilklops/slot-battle/spike/'+src;}
+function draw(id,src,w,h){var c=document.getElementById(id).getContext('2d'),i=new Image();i.onload=function(){c.imageSmoothingEnabled=false;c.drawImage(i,0,0,w,h,0,0,w,h)};i.src='../game/'+src;}
 draw('m','mount_t3.png',320,210); draw('d','e_demon.png',300,230);
 </script></body></html>
