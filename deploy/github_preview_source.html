@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:#15121d;font-family:'DotGothic16',monospace}
+.bg{position:absolute;inset:0;background:url(../game/op_hill.png) center 80%/cover no-repeat;image-rendering:pixelated;filter:brightness(.8)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#15121dee 0,#15121daa 45%,#15121d00 75%)}
+.logo{position:absolute;left:64px;top:70px;color:#ffd35a}
+.pre{font-size:30px;color:#ffe9c2;letter-spacing:.08em}
+h1{margin:10px 0 0;font-size:96px;line-height:1.05;font-weight:400;color:#ffcf4a;text-shadow:0 6px 0 #7a3a10,0 0 30px #ff9a2a88}
+.en{margin-top:14px;font-size:30px;letter-spacing:.35em;color:#e8e2f4}
+.tag{margin-top:34px;font-size:26px;color:#e8e2f4;background:#0008;display:inline-block;padding:8px 16px;border:2px solid #ffd35a88;border-radius:10px}
+canvas{position:absolute;image-rendering:pixelated}
+</style></head><body><div class="bg"></div><div class="fade"></div>
+<div class="logo"><div class="pre">勇者の剣は、スロットになった。</div><h1>スロット剣の勇者</h1><div class="en">SLOT SWORD HERO</div><div class="tag">ブラウザで遊べる スロット×ローグライト</div><br><div class="tag" style="margin-top:14px;color:#ffd35a">MIT ・ Open Source ・ GitHub</div></div>
+<canvas id="m" width="320" height="210" style="right:10px;bottom:20px;width:640px;height:420px"></canvas>
+<canvas id="d" width="300" height="230" style="right:470px;bottom:24px;width:260px;height:199px;transform:scaleX(-1)"></canvas>
+<script>
+function draw(id,src,w,h){var c=document.getElementById(id).getContext('2d'),i=new Image();i.onload=function(){c.imageSmoothingEnabled=false;c.drawImage(i,0,0,w,h,0,0,w,h)};i.src='../game/'+src;}
+draw('m','mount_t3.png',320,210); draw('d','e_demon.png',300,230);
+</script></body></html>
