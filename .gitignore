@@ -1,0 +1,10 @@
+# 公開用に作るフォルダ（deploy/build.sh で毎回作り直す）
+deploy/public/
+deploy/.wrangler/
+dist/
+# 確認用のプレビュー画像（art/tools で作り直せる）
+art/preview/
+node_modules/
+.DS_Store
+# 下絵を頼んだときの記録が誤って残ったもの
+art/ref/&1

@@ -1,0 +1,7 @@
+// スロット剣の勇者: 静的ファイルだけの Worker。slot-sword-hero.nilklops.com で配信する
+{
+  "name": "slot-sword-hero",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "slot-sword-hero.nilklops.com", "custom_domain": true }]
+}
